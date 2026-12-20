@@ -3,6 +3,26 @@
 One device waits as the server, the other connects as the client. The code is marked with comments such as `// Task 1`.
 Installing the app: [main README](../README.md#installing-the-apps).
 
+## Where each task is implemented
+
+| Task | Points | Where |
+|---|---|---|
+| 0. Pairing the devices | - | system settings |
+| 1. Permission and turning Bluetooth on | 1 | `AndroidManifest.xml`, `MainActivity.enableBluetooth()`, `bluetoothPermissionRequest`, `requestEnableBluetooth` |
+| 2. List of paired devices | 1 | `MainActivity.loadPairedDevices()` |
+| 3. UUID | 0 | `APP_UUID` in `ChatListener.kt` |
+| 4. Connection | 1 | `Server.kt`, `Client.kt`, `MainActivity.startServer()` and `startClient()` |
+| 5. Messages and history | 2 | `Connection.kt`, `MainActivity.sendMessage()` and `addToHistory()` |
+| Extra: sound and vibration, with a switch | 1 | `MainActivity.notifyIncomingMessage()`, `notifySwitch` in `activity_main.xml` |
+
+## How it works
+
+- `accept()`, `connect()` and reading block, so they run in separate threads (`Server`, `Client`, `Connection`).
+  Sending has its own thread too.
+- The threads report events through `ChatListener`; `MainActivity` handles them on the UI thread.
+- Every message is one line of UTF-8 text.
+- `configChanges` in the manifest keeps the connection and the history when the screen rotates.
+
 ## Testing on phones
 
 Two phones are needed.
