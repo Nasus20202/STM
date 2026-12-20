@@ -1,0 +1,60 @@
+syntax = "proto3";
+
+package dev.nasuta.stm.mapservice;
+
+option java_package = "dev.nasuta.stm.mapservice";
+option java_multiple_files = true;
+
+// Contract between the server (Lab 4) and the Android client (Lab 5).
+// Every area is given by its top-left and bottom-right pixel (both included).
+service MapService {
+  // Size and location of the map, needed by the client to convert coordinates
+  rpc GetMapInfo(MapInfoRequest) returns (MapInfo);
+
+  // Lab 4, task 1: parameters as pixel coordinates
+  rpc GetMapByPixels(PixelArea) returns (MapImage);
+
+  // Lab 4, task 2: parameters as geographic coordinates (meters, EPSG:3857)
+  rpc GetMapByMeters(MetricArea) returns (MapImage);
+
+  // Lab 4, task 2: parameters as longitude and latitude (degrees, WGS 84)
+  rpc GetMapByLatLon(LatLonArea) returns (MapImage);
+}
+
+message MapInfoRequest {}
+
+message MapInfo {
+  string name = 1;
+  string attribution = 2;
+  int32 width = 3;
+  int32 height = 4;
+  double origin_x = 5;   // EPSG:3857 X of the left edge of the map
+  double origin_y = 6;   // EPSG:3857 Y of the top edge of the map
+  double pixel_size = 7; // EPSG:3857 meters per pixel
+}
+
+message PixelArea {
+  int32 left = 1;
+  int32 top = 2;
+  int32 right = 3;
+  int32 bottom = 4;
+}
+
+message MetricArea {
+  double left = 1;
+  double top = 2;
+  double right = 3;
+  double bottom = 4;
+}
+
+message LatLonArea {
+  double west = 1;
+  double north = 2;
+  double east = 3;
+  double south = 4;
+}
+
+// Lab 4, task 3: requested part of the map
+message MapImage {
+  bytes png = 1;
+}
